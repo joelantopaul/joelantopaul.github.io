@@ -1,13 +1,8 @@
 # Joel Anto Paul
 
-Personal academic homepage for [snarkygoblin123.github.io](https://snarkygoblin123.github.io/). All assets are local. No build step is needed.
+Personal academic homepage for [joelantopaul.github.io](https://joelantopaul.github.io/). All assets are local. No build step is needed.
 
-## Publish on GitHub Pages
-
-1. Under the SnarkyGoblin123 account, create a public repository named `snarkygoblin123.github.io`. If the repository already exists, review its contents before replacing any files.
-2. Upload the extracted contents to the top level of the repository. Keep the `fonts` directory intact. Check that `index.html` is at the top level. Commit to `main`.
-3. In **Settings → Pages**, choose **Deploy from a branch**, then **main** and **/(root)**. Save.
-4. Check the deployment in **Actions**. After it succeeds, visit [the homepage](https://snarkygoblin123.github.io/).
+GitHub Pages publishes this website from the root of the `main` branch in `joelantopaul/joelantopaul.github.io`.
 
 ## Edit and preview
 
