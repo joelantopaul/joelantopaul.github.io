@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joel Anto Paul</title>
+  <meta name="description" content="Joel Anto Paul, PhD student at UT Austin. Research on generative modelling, diffusion language models and online caching.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="portrait">
+      <img src="joel.jpg" width="2048" height="1536" alt="Joel Anto Paul" fetchpriority="high">
+    </div>
+    <div class="bio">
+      <h1>Joel Anto Paul</h1>
+      <p>I’m a second-year PhD student in Electrical and Computer Engineering at UT&nbsp;Austin, advised by <a href="https://ece.utexas.edu/people/faculty/sanjay-shakkottai">Prof. Sanjay Shakkottai</a>.</p>
+      <p>My research interests lie in generative modelling. I study how to train diffusion language models and speed up text generation.</p>
+      <p>During my BTech at IIT Bombay, I worked with <a href="https://www.ee.iitb.ac.in/people/faculty/sibi-raj-b-pillai/">Prof. Sibi Raj B. Pillai</a> and <a href="https://sites.google.com/view/sharayu-homepage/home">Prof.&nbsp;Sharayu Moharir</a>. I was also fortunate to intern at Samsung Research in Seoul, South Korea, where I worked on identifying nearby devices using smartphone sensors.</p>
+      <nav aria-label="Contact and profiles">
+        <a href="mailto:joelanto@utexas.edu">Email</a>
+        <a href="Joel-Anto-Paul-CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="https://www.linkedin.com/in/joel-anto-paul-891205264/">LinkedIn</a>
+        <a href="https://github.com/SnarkyGoblin123">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="education" aria-labelledby="degrees">
+    <h2 id="degrees">Education</h2>
+    <div class="school">
+      <h3>University of Texas at Austin</h3>
+      <span>2025 – Present</span>
+      <p>PhD in Electrical and Computer Engineering</p>
+    </div>
+    <div class="school">
+      <h3>Indian Institute of Technology Bombay</h3>
+      <span>2021 – 2025</span>
+      <p>BTech (Honors) in Electrical Engineering, with minors in Artificial Intelligence and Data Science</p>
+    </div>
+  </section>
+
+  <section id="research" aria-labelledby="papers">
+    <h2 id="papers">Research</h2>
+    <article id="tadm">
+      <img class="art" src="diffusion.webp" width="1536" height="1024" alt="Scattered fragments of type resolving into the letter A">
+      <div class="paper">
+        <h3><a href="https://arxiv.org/abs/2609.37924">Time-Anchored Diffusion Language Models: Latent-Space Caching for Fast Generation</a></h3>
+        <p class="authors"><strong>Joel Anto Paul</strong>, Litu Rout, Aditya Akella, Sanjay Shakkottai</p>
+        <p class="venue"><em>ICLR 2027</em></p>
+        <div class="tools">
+          <a href="https://arxiv.org/abs/2609.37924">arXiv</a>
+          <button type="button" data-cite="tadm-bib" aria-haspopup="dialog">BibTeX</button>
+          <details>
+            <summary>Summary</summary>
+            <div class="description">
+              <p>As a diffusion language model revises a sentence, individual words may change while the underlying plan stays much the same. Can we reuse what the model has already computed about that plan?</p>
+              <p>We introduce <strong>Time-Anchored Diffusion Language Models (TADM)</strong>. Every few denoising steps, the model saves a deep representation of the text as an anchor. Between refreshes, a small fusion module combines that anchor with features of the current text. We train the model to make these corrections either during pretraining or by adapting an existing model.</p>
+              <p>On DiffusionGemma-26B, we trained only the 3.1-million-parameter fusion module. Refreshing the anchor every three steps increased throughput by <strong>49–79%</strong> across six benchmarks, with accuracy within 1.11 percentage points of the original model.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <template id="tadm-bib">@inproceedings{paul2027timeanchored,
+  title = {Time-Anchored Diffusion Language Models: Latent-Space Caching for Fast Generation},
+  author = {Paul, Joel Anto and Rout, Litu and Akella, Aditya and Shakkottai, Sanjay},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://arxiv.org/abs/2609.37924}
+}</template>
+    </article>
+    <article id="online-caching">
+      <img class="art" src="caching.webp" width="1536" height="1024" alt="A small card catalogue with selected files lifted out of the drawer">
+      <div class="paper">
+        <h3><a href="https://ieeexplore.ieee.org/document/10841393">Efficient Regret-Optimal Online Caching</a></h3>
+        <p class="authors">Amrit Rao, <strong>Joel Anto Paul</strong>, Sharayu Moharir, Nikhil Karamchandani</p>
+        <p class="venue"><em>IEEE Networking Letters</em>, 2025</p>
+        <div class="tools">
+          <a href="https://ieeexplore.ieee.org/document/10841393">IEEE Xplore</a>
+          <button type="button" data-cite="cache-bib" aria-haspopup="dialog">BibTeX</button>
+          <details>
+            <summary>Summary</summary>
+            <div class="description">
+              <p>A cache might hold only a thousand files from a catalogue of millions. How much work should it take to decide which files to keep after each request?</p>
+              <p>We measure regret by comparing the cache hits our policy earns with those of the best fixed set of files chosen in hindsight. The standard Follow the Perturbed Leader (FTPL) policy achieves an optimal regret rate, but each update takes time proportional to the entire catalogue.</p>
+              <p>We develop a variant that reduces the work per update <strong>from O(N) to O(K)</strong>, where <em>N</em> is the catalogue size and <em>K</em> is the cache capacity. We prove that it retains the optimal regret rate both for independent requests from an unknown distribution and for adversarial request sequences.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <template id="cache-bib">@article{rao2025efficient,
+  title = {Efficient Regret-Optimal Online Caching},
+  author = {Rao, Amrit and Paul, Joel Anto and Moharir, Sharayu and Karamchandani, Nikhil},
+  journal = {IEEE Networking Letters},
+  year = {2025},
+  volume = {7},
+  number = {2},
+  pages = {145--149},
+  url = {https://ieeexplore.ieee.org/document/10841393}
+}</template>
+    </article>
+  </section>
+</main>
+<dialog aria-labelledby="cite-title">
+  <div class="dialog-header"><h2 id="cite-title">BibTeX</h2><form method="dialog"><button>Close</button></form></div>
+  <pre tabindex="0"></pre>
+  <button id="copy" aria-live="polite">Copy citation</button>
+</dialog>
+</body>
+</html>
